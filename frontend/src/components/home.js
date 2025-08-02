@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-
+import { Link } from 'react-router-dom';
 const Home = () => {
   const [showPricing, setShowPricing] = useState(false);
   const [searchData, setSearchData] = useState({
@@ -35,18 +35,22 @@ const Home = () => {
         />
 
         {/* Navbar */}
-        <nav className="flex items-center justify-between px-10 py-4">
+        <nav className="flex items-center justify-between px-10 py-2 h-[80%]">
           <div className="flex items-center space-x-2">
-            <img src="/images/tripsyncLogo.png" alt="logo" className="h-[150px] w-auto object-contain" />
+            <img src="/images/tripsyncLogo.png" alt="logo" className="h-[130px] w-auto object-contain" />
           </div>
-          <div className="bg-[#5f547d] rounded-full px-10 py-2 flex space-x-20 min-w-[400px]">
-            <a href="#" className="text-white font-medium hover:bg-[#714CA0] px-3 py-1 rounded-full">Home</a>
-            <a href="#" className="text-white font-medium hover:bg-[#714CA0] px-3 py-1 rounded-full">About</a>
-            <a href="#" className="text-white font-medium hover:bg-[#714CA0] px-3 py-1 rounded-full">Contact Us</a>
+          <div className="bg-[#5f547d] rounded-full px-6 py-2 flex space-x-10 min-w-[300px]">
+            
+            <Link to="/"><a className="text-white font-medium hover:bg-[#714CA0] px-2 py-1 rounded-full text-sm">Home</a></Link>
+            <Link to="/about" className="text-white font-medium hover:bg-[#714CA0] px-2 py-1 rounded-full text-sm">About</Link>
+            <Link to="/contact" className="text-white font-medium hover:bg-[#714CA0] px-2 py-1 rounded-full text-sm">Contact Us</Link>
           </div>
-          <button className="bg-[#5f547d] text-white px-6 py-2 rounded-full hover:bg-[#714CA0] transition">
+          <Link to="/login">
+          <button className="bg-[#5f547d] text-white px-4 py-2 rounded-full hover:bg-[#714CA0] transition text-sm">
             Login
           </button>
+           </Link>
+          
         </nav>
 
         {/* Hero Text */}
